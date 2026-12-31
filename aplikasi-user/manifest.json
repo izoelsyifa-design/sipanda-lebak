@@ -1,0 +1,9 @@
+{
+  "name": "SIPANDA LEBAK - Aplikasi Pegawai",
+  "short_name": "SIPANDA User",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B5FA5",
+  "theme_color": "#0B5FA5",
+  "orientation": "portrait"
+}

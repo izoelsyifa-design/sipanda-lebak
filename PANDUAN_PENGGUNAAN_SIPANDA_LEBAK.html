@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buku Panduan Penggunaan — SIPANDA LEBAK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Inter', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-6 md:p-10">
+  <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200 p-8 md:p-12 space-y-6">
+    <div class="flex items-center justify-between border-b pb-6">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold uppercase">Dokumentasi Resmi Sistem</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">BUKU PANDUAN SIPANDA LEBAK</h1>
+        <p class="text-sm text-slate-500">Sistem Informasi Presensi dan Agenda Pegawai Dinas Pendidikan Kabupaten Lebak</p>
+        <p class="text-xs text-emerald-700 font-semibold mt-1">Dikembangkan oleh: Zulfian Yusmana</p>
+      </div>
+      <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="space-y-4 text-sm leading-relaxed">
+      <h2 class="text-lg font-extrabold text-blue-800">1. Isi Paket Rilis Produksi</h2>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><strong>server.js</strong> — Server Backend Produksi & API Terpusat (Node.js) dengan penyimpanan database produksi dan unggahan foto selfie.</li>
+        <li><strong>index.html</strong> — Portal Utama penghubung Aplikasi User dan Aplikasi Server/Admin.</li>
+        <li><strong>aplikasi-user/index.html</strong> — Aplikasi User / Satuan Pendidikan (Mobile & Web PWA) untuk Kepala Sekolah, Guru, Tenaga Teknis, dan Tenaga Honorer.</li>
+        <li><strong>aplikasi-admin/index.html</strong> — Aplikasi Server / Admin untuk Super Admin, Admin Dinas Pendidikan, Admin Korwil, dan Operator Sekolah.</li>
+        <li><strong>database_schema_postgresql.sql</strong> — Skema database relasional PostgreSQL / Supabase untuk skala server dinas.</li>
+      </ul>
+
+      <h2 class="text-lg font-extrabold text-blue-800 pt-3">2. Cara Menjalankan Sistem</h2>
+      <div class="bg-slate-900 text-emerald-300 p-4 rounded-2xl font-mono text-xs space-y-1">
+        <p># 1. Buka terminal di folder hasil ekstrak ZIP</p>
+        <p>node server.js</p>
+        <p># 2. Akses melalui browser:</p>
+        <p># Portal Utama   : http://localhost:3000/</p>
+        <p># Aplikasi User  : http://localhost:3000/user</p>
+        <p># Aplikasi Admin : http://localhost:3000/admin</p>
+      </div>
+
+      <h2 class="text-lg font-extrabold text-blue-800 pt-3">3. Akun Akses Awal Produksi</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border border-slate-300">
+          <thead class="bg-slate-100 font-bold">
+            <tr><th class="p-2.5 border">Aplikasi</th><th class="p-2.5 border">Peran / Role</th><th class="p-2.5 border">Username</th><th class="p-2.5 border">Password Awal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-2.5 border">Aplikasi Admin</td><td class="p-2.5 border">Super Admin</td><td class="p-2.5 border font-mono">superadmin</td><td class="p-2.5 border font-mono">LebakSuper2026!</td></tr>
+            <tr><td class="p-2.5 border">Aplikasi Admin</td><td class="p-2.5 border">Admin Dinas Pendidikan</td><td class="p-2.5 border font-mono">admindikbud</td><td class="p-2.5 border font-mono">DikbudLebak2026!</td></tr>
+            <tr><td class="p-2.5 border">Aplikasi Admin</td><td class="p-2.5 border">Admin Korwil</td><td class="p-2.5 border font-mono">korwilcilograng</td><td class="p-2.5 border font-mono">KorwilCilograng2026!</td></tr>
+            <tr><td class="p-2.5 border">Aplikasi Admin</td><td class="p-2.5 border">Operator Satuan Pendidikan</td><td class="p-2.5 border font-mono">operatorsekolah</td><td class="p-2.5 border font-mono">Operator2026!</td></tr>
+            <tr><td class="p-2.5 border">Aplikasi User</td><td class="p-2.5 border">Pegawai / Kepala Sekolah</td><td class="p-2.5 border font-mono">197909222005011006</td><td class="p-2.5 border font-mono">123456</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-lg font-extrabold text-blue-800 pt-3">4. Alur Operasional Pegawai (Aplikasi User)</h2>
+      <ol class="list-decimal pl-6 space-y-1.5">
+        <li>Login menggunakan <strong>NIP / NIK / Username</strong> yang didaftarkan Admin.</li>
+        <li>Tekan <strong>ABSENSI MASUK</strong> atau <strong>ABSENSI PULANG</strong>, ambil foto selfie langsung melalui kamera HP, pastikan titik GPS terbaca, lalu tekan <strong>KIRIM ABSENSI</strong>.</li>
+        <li>Bila perangkat sedang <strong>Offline</strong>, absensi dan laporan agenda otomatis masuk ke antrean lokal terenkripsi dan terkirim otomatis ke Server/Admin saat sinyal internet kembali aktif.</li>
+        <li>Isi kinerja harian pada menu <strong>LAPORAN AGENDA HARIAN</strong> dan pantau rekapitulasi pada menu <strong>RIWAYAT KEHADIRAN</strong>.</li>
+      </ol>
+
+      <h2 class="text-lg font-extrabold text-blue-800 pt-3">5. Alur Kontrol & Pelaporan (Aplikasi Server / Admin)</h2>
+      <ol class="list-decimal pl-6 space-y-1.5">
+        <li>Kelola seluruh akun Kepala Sekolah, Guru, Tenaga Teknis, dan Honorer pada menu <strong>Data Pegawai</strong> (mendukung <strong>Import & Export Excel</strong>).</li>
+        <li>Pantau kehadiran real-time, foto selfie watermark, dan lokasi koordinat GPS pada menu <strong>Monitoring Absensi</strong> serta <strong>Peta Sebaran GPS</strong>.</li>
+        <li>Cetak 12 jenis laporan rekapitulasi berkop resmi <strong>Pemerintah Kabupaten Lebak — Dinas Pendidikan</strong> pada menu <strong>Laporan Bulanan Resmi</strong> dalam format <strong>PDF / Cetak</strong> maupun <strong>Excel (.xlsx)</strong>.</li>
+        <li>Atur jam masuk, jam pulang, toleransi keterlambatan, radius GPS, dan kirim pengumuman ke HP pegawai melalui menu <strong>Pengaturan & Kontrol</strong>.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
