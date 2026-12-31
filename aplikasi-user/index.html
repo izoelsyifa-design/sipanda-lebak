@@ -1140,5 +1140,30 @@
       } catch {}
     }
   </script>
+<!-- Tambahkan Library Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://jtevycqdbvpyicdyupjs.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_jm7Prpp_bkq6LOIs9tzUlQ_YQa4X0qp';
+
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Contoh: Kirim data absensi dari Aplikasi User
+  async function kirimAbsensi(dataAbsen) {
+    const { data, error } = await supabaseClient
+      .from('absensi') // sesuaikan dengan nama tabel di file SQL Anda
+      .insert([dataAbsen]);
+    if (error) console.error('Gagal kirim:', error);
+    return data;
+  }
+
+  // Contoh: Pantau data real-time di Aplikasi Admin
+  supabaseClient
+    .channel('pantau-absensi')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'absensi' }, (payload) => {
+      console.log('Data baru masuk:', payload);
+      // panggil fungsi refresh tabel/grafik admin di sini
+    })
+    .subscribe();
 </body>
 </html>
